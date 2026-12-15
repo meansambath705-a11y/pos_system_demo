@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grove • Café POS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#20362e;font:15px 'Segoe UI',sans-serif}button,input{font:inherit;color:inherit;border:1px solid #dde2db;background:white;border-radius:12px;padding:11px 16px}button{cursor:pointer;font-weight:600;transition:.15s}button:hover{filter:brightness(.96);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:default}header,.row,.line,nav{display:flex;align-items:center;gap:10px}header,.line{justify-content:space-between}header{background:white;padding:16px 3%;border-bottom:1px solid #e3e6df}strong{font-size:24px;letter-spacing:-1px}small,.muted{color:#69766f;font-size:14px}small{background:#eef3ec;padding:6px 10px;border-radius:8px;font-weight:600}main{display:grid;grid-template-columns:1fr clamp(360px,30%,460px)}section{padding:28px 3vw}aside{background:white;border-left:1px solid #e3e6df;padding:26px;display:flex;flex-direction:column;position:sticky;top:0;height:calc(100dvh - 77px);overflow:auto;min-height:550px}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-1px}h2{letter-spacing:-.6px}input{width:100%;outline-color:#28735b}#search{width:45%;padding-left:40px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' stroke='%23697770' stroke-width='2'%3E%3Ccircle cx='9' cy='9' r='6'/%3E%3Cpath d='M14 14l6 6'/%3E%3C/svg%3E") no-repeat 12px center}nav{margin:22px 0;flex-wrap:wrap}nav button{border-radius:30px;padding:10px 19px}.active,.primary{background:#185640;color:white;border-color:#185640}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,175px),1fr));gap:16px}.card{padding:0;text-align:left;border-radius:18px;overflow:hidden;border-color:#e7e8df;max-width:320px;box-shadow:0 3px 5px #22332205}.art{display:grid;place-items:center}.art svg{height:clamp(124px,16vh,174px);width:100%}.desc{padding:14px;font-size:16px}.desc .line{margin-top:6px;color:#246249}.plus,.qty button{display:grid;place-items:center;width:30px;height:30px;background:#edf4ec;border:0;border-radius:50%;font-size:21px;font-weight:400;padding:0}.plain{border:0;padding:6px;background:none;color:#60756a;font-size:14px}#items{overflow:auto;min-height:110px;flex:1;margin:14px 0}.item{padding:15px 0;border-bottom:1px solid #eee}.thumb{width:59px;height:69px;border-radius:12px}.thumb svg{width:100%}.qty{margin-top:8px;font-size:14px}.qty button{width:26px;height:26px;font-size:18px}.grow{flex:1}.summary{border-top:1px dashed #ccd3cc;padding-top:14px}.summary .line,dialog .line{margin:12px 0}.primary{width:100%;padding:16px;font-size:17px}.empty{text-align:center;margin:60px auto;color:#748179}dialog{border:none;border-radius:22px;padding:26px;width:min(420px,94vw);color:inherit}dialog::backdrop{background:#122c2466}dialog nav button{flex:1}dialog p{margin:16px 0}#cash{margin:8px 0}.sale{width:100%;text-align:left}.sale span{display:block}#logs{max-height:55vh;overflow:auto}.center{text-align:center}
+@media(max-width:820px){main{display:block}aside{position:static;height:auto;min-height:0;padding-bottom:85px}header{padding:12px}header small{display:none}#grid{grid-template-columns:repeat(2,1fr);gap:10px}.desc{font-size:14px;padding:10px}nav{gap:6px}nav button{padding:9px 12px;font-size:14px}h1{font-size:23px}#search{width:55%}#jump{display:flex!important;position:fixed;bottom:10px;left:4%;width:92%;box-shadow:0 3px 12px #0002}body:has(aside:target) #jump{display:none!important}}
+@media print{header,main,dialog button{display:none!important}dialog{position:static;width:100%;max-height:none}dialog::backdrop{background:white}}
+
+#paper{display:none}
+@page{size:A5 portrait;margin:0}
+@media print{
+body:has(#paper:not(:empty)){background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body:has(#paper:not(:empty))>:not(#paper){display:none!important}
+#paper:not(:empty){display:block;color:#173f32;font:10pt 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+.banner{background:#124937;color:#fffef1;padding:9mm 10mm;position:relative;overflow:hidden}
+.banner svg{position:absolute;right:0;top:0;height:100%}
+.banner h1{font: bold 31pt Georgia;letter-spacing:-2px;margin:0 0 2mm}
+#paper label,#paper th{font:bold 8pt 'Segoe UI';letter-spacing:1.4px;text-transform:uppercase}
+.banner label{color:#d5ee9c}
+.sheet{padding:8mm 10mm}
+#paper h2{font: bold 18pt Georgia}
+#paper p{margin:1.5mm 0;color:#536a61;font-size:9pt}
+#paper table{border-collapse:collapse;width:100%;margin:6mm 0 4mm;text-align:right}
+#paper th{border-bottom:1.5px solid #1a503e;color:#426053}
+#paper td,#paper th{padding:2.5mm 0}
+#paper td{border-bottom:1px solid #dee5dd}
+#paper tr>*:first-child{text-align:left;font-weight:600}
+#paper tr>*:last-child{font-weight:bold;width:23%}
+#paper .line{margin:1.6mm 0}
+#paper .paid{background:#e8f1da;padding:4mm;margin:4mm 0;font-size:13pt}
+#paper footer{text-align:center;margin-top:7mm;border-top:1px dashed #9db4a6;padding-top:5mm;font:italic 14pt Georgia}
+#paper footer p{font:9pt 'Segoe UI'}
+#paper.dense{zoom:.91} #paper.dense td{padding:.8mm 0;font-size:9pt}
+#paper.dense .sheet{padding-top:4mm}
+#paper.dense table{margin:3mm 0}
+#paper.dense .banner{padding:5mm 10mm}
+#paper.dense footer{margin-top:4mm;padding-top:3mm}
+}
+</style>
+<header><div class="row"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="14" fill="#185640"/><path fill="#d5ee9c" d="M19 31Q3 26 8 12Q21 14 19 31M21 29Q17 9 33 7Q35 24 21 29"/></svg><strong>Grove</strong><small>Demo register</small></div><button onclick="historyView()">↺ &nbsp; Sales history</button></header>
+<main><section id="menu"><div class="line"><h1>Drink menu</h1><input id="search" type="search" placeholder="Search drinks" aria-label="Search drinks" oninput="menu()"></div><nav id="cats"></nav><div id="grid"></div></section>
+<aside id="order"><div class="line"><h2>Current order</h2><small id="num"></small></div><div class="line" style="margin-top:14px"><span class="muted" id="count"></span><button class="plain" id="clear" onclick="cart={};render()">Clear all</button></div><div id="items"></div><div id="summary" class="summary"></div><button class="plain" onclick="scrollTo(0,0);location.hash='menu'" id="back">Back to menu ↑</button></aside><button class="primary line" id="jump" style="display:none" onclick="location.hash='order';$('order').scrollIntoView()"></button></main>
+<article id="paper"></article><dialog id="modal"></dialog>
+<script>
+const $=id=>document.getElementById(id),money=n=>'$'+(n/100).toFixed(2)
+const drinks=[
+['Iced Latte',425,1,'f4dfc8','773619','ffdeb0'],
+['Matcha Latte',475,2,'dfe9c9','51722c','fff6cf'],
+['Thai Milk Tea',375,2,'ffe2c8','bf4b10','ffc276'],
+['Berry Smoothie',550,3,'f6dbe3','982654','ec81a4'],
+['Americano',325,1,'e8d9cd','321710','a14b1b'],
+['Peach Soda',400,4,'ffe6d9','ffb75d','ef6740'],
+['Iced Mocha',475,1,'e7d7ce','462318','c68a62'],
+['Mango Smoothie',525,3,'fff0bf','ee8a0a','ffdb56'],
+['Lemon Tea',350,2,'f8e9c9','9d4306','ffb637'],
+['Blue Lime Soda',425,4,'d4eced','81e2e2','128bbb'],
+['Taro Smoothie',500,3,'e9def6','8964b6','dbc1f5'],
+['Espresso Tonic',450,1,'efe4ce','361707','f0a72d']]
+function art(i,key){
+let [name,p,c,b,t,d]=drinks[i],k=key+i,s=c===3
+return `<div class="art ${key==='a'?'':'thumb'}" style="background:#${b}"><svg aria-hidden="true" viewBox="0 0 160 150">
+<defs><linearGradient id="g${k}" x2=".18" y2="1"><stop stop-color="#${t}"/><stop offset=".33" stop-color="#${t}"/><stop offset=".89" stop-color="#${d}"/></linearGradient><linearGradient id="h${k}"><stop stop-opacity=".17"/><stop offset=".15" stop-color="white" stop-opacity=".31"/><stop offset=".28" stop-color="white" stop-opacity="0"/><stop offset=".8" stop-opacity=".04"/><stop offset="1" stop-opacity=".24"/></linearGradient></defs>
+<ellipse cx="84" cy="135" rx="41" ry="5" fill="#523214" opacity=".13"/>
+<path d="M88 58L107 11" stroke="#314d42" stroke-width="7" stroke-linecap="round"/>
+<path d="M42 38L51 126Q52 141 109 131Q110 130 112 125L118 38Z" fill="url(#g${k})"/>
+<path d="M48 67Q75 106 86 66T113 63L111 85Q86 62 79 92T49 89" fill="#${d}" opacity=".42"/>
+<path d="M42 38L51 126Q52 141 109 131Q110 130 112 125L118 38Z" fill="url(#h${k})" stroke="white" stroke-opacity=".8" stroke-width="2"/>
+<ellipse cx="80" cy="38" rx="38" ry="10" fill="#${t}" stroke="#fff" stroke-width="2"/>
+${s?`<path d="M44 38Q57 20 72 25Q87 10 116 38Q80 55 44 38" fill="#${d}"/>`:Array.from({length:8},(_,n)=>`<rect x="${49+n%4*15}" y="${31+Math.floor(n/4)*10}" width="14" height="12" rx="3" transform="rotate(${n*37} ${56+n%4*15} ${37+Math.floor(n/4)*10})" fill="#fff" fill-opacity=".31" stroke="#ffffff80"/>`).join('')}
+${c===4||i===8?`<circle cx="51" cy="34" r="17" fill="#fffadc" stroke="#a9bc46" stroke-width="3"/>${Array.from({length:8},(_,n)=>`<path d="M51 33l-5 -12h10Z" fill="#e8d952" transform="rotate(${45*n} 51 34)"/>`).join('')}`:''}
+${s||c===4?'<path d="M70 35Q48 31 53 15Q70 15 70 35M71 34Q65 14 85 13Q85 32 71 34" fill="#508644"/>':''}
+<path d="M53 56L58 114" stroke="white" opacity=".45" stroke-width="4" stroke-linecap="round"/>
+<circle cx="81" cy="85" r="19" fill="#fff9eb"/><path fill="#215640" d="M80 95Q66 91 70 77Q81 79 80 95M82 94Q79 76 92 74Q95 89 82 94"/></svg></div>`}
+let filter=0,cart={0:1,1:1,3:1},sales=[],discount=0
+try{sales=JSON.parse(localStorage.groveSalesUSD||'[]');if(sales.length)cart={}}catch{}
+function menu(){
+$('cats').innerHTML=['All drinks','Coffee','Tea','Smoothies','Soda'].map((x,i)=>`<button class="${i===filter?'active':''}" onclick="filter=${i};menu()">${x}</button>`).join('')
+$('grid').innerHTML=drinks.map(([n,p,c],i)=>(!filter||filter===c)&&n.toLowerCase().includes($('search').value.trim().toLowerCase())?`<button class="card" onclick="change(${i},1)">${art(i,'a')}<div class="desc">${n}<div class="line">${money(p)}<span class="plus">+</span></div></div></button>`:'').join('')||'<p>No matching drinks</p>'}
+function change(i,n){cart[i]=(cart[i]||0)+n;if(!cart[i])delete cart[i];render()}
+const line=(a,b)=>`<div class="line"><span>${a}</span><b>${b}</b></div>`
+function totals(){let subtotal=Object.keys(cart).reduce((a,i)=>a+cart[i]*drinks[i][1],0),off=Math.round(subtotal*discount/100);return {subtotal,off,total:subtotal-off}}
+function render(){
+let count=Object.values(cart).reduce((a,b)=>a+b,0)
+if(!count)discount=0
+let {subtotal,off,total}=totals()
+$('num').textContent='#'+(1001+sales.length)
+$('count').textContent=count+' item'+(count===1?'':'s')
+$('clear').disabled=!count
+$('items').innerHTML=Object.keys(cart).map(i=>`<div class="item row">${art(i,'b')}<div class="grow"><div class="line"><b>${drinks[i][0]}</b><b>${money(drinks[i][1]*cart[i])}</b></div><div class="row qty"><button aria-label="Decrease ${drinks[i][0]}" onclick="change(${i},-1)">−</button>${cart[i]}<button aria-label="Increase ${drinks[i][0]}" onclick="change(${i},1)">+</button><span class="muted">${money(drinks[i][1])} each</span></div></div></div>`).join('')||'<div class="empty">Select a drink to start an order</div>'
+$('summary').innerHTML=line('Subtotal',money(subtotal))+line(`<button class="plain" ${count?'':'disabled'} onclick="choose()">${discount?'Discount ('+discount+'%) ✎':'+ Add discount'}</button>`,off?'−'+money(off):'—')+line('<h2>Total</h2>','<strong>'+money(total)+'</strong>')+`<button class="primary" ${count?'':'disabled'} onclick="pay()">Checkout · ${money(total)}</button>`
+$('jump').innerHTML='View order · '+$('count').textContent+'<span>'+money(total)+'</span>'
+$('back').hidden=innerWidth>820}
+function show(title,html){$('modal').innerHTML=`<div class="line"><h2>${title}</h2><button aria-label="Close" class="plain" onclick="$('modal').close()">✕</button></div>`+html;if(!$('modal').open)$('modal').showModal()}
+function choose(){show('Order discount','<nav>'+[0,5,10,15,20].map(n=>`<button onclick="discount=${n};render();$('modal').close()">${n}%</button>`).join('')+'</nav>')}
+function pay(method='Cash'){
+let {total}=totals()
+show('Checkout',line('Amount due','<strong>'+money(total)+'</strong>')+'<nav>'+['Cash','Card','QR'].map(x=>`<button class="${method===x?'active':''}" onclick="pay('${x}')">${x}</button>`).join('')+'</nav>'+(method==='Cash'?`<label>Cash received (USD)<input id="cash" type="number" step="0.01" min="${total/100}" value="${(total/100).toFixed(2)}" onfocus="this.select()" oninput="calc()"></label><div id="change"></div>`:'')+`<p class="muted">Demo only. No real payment will be taken.</p><button id="finish" class="primary" onclick="finish('${method}')">Complete sale</button>`)
+if(method==='Cash')calc()}
+function cents(){let s=$('cash').value;return /^(?:[0-9]+(?:[.][0-9]{0,2})?|[.][0-9]{1,2})$/.test(s)?Math.round(Number(s)*100):NaN}
+function calc(){let v=cents()-totals().total;$('finish').disabled=!Number.isSafeInteger(v)||v<0;$('change').innerHTML=$('finish').disabled?'Enter enough cash with up to two decimal places.':line('Change',money(v))}
+function finish(method){
+if(!Object.keys(cart).length)return
+let sale={...totals(),cart,method,id:$('num').textContent,date:new Date().toLocaleString(),cash:method==='Cash'?cents():undefined}
+sales.push(sale);try{localStorage.groveSalesUSD=JSON.stringify(sales)}catch{sale.volatile=true}
+cart={};render();receipt(sales.length-1,true)}
+
+function printLayout(s){
+let ids=Object.keys(s.cart)
+$('paper').className=ids.length>5?'dense':''
+$('paper').innerHTML=`<div class="banner"><h1>Grove Café</h1><label>Customer receipt</label>
+<svg viewBox="0 0 210 145"><circle cx="146" cy="95" r="64" fill="#f1bf78"/>
+<path fill="#77a87c" d="M115 155Q26 151 10 62Q99 65 115 155M115 152Q57 78 116 1Q157 70 115 152"/>
+<path fill="#d6ed9f" d="M114 153Q119 62 210 47Q208 135 114 153"/>
+<path fill="none" stroke="#124937" stroke-width="2" d="M111 151L35 87M112 151L112 32M122 152L191 69"/></svg></div>
+<div class="sheet"><div class="line"><h2>Order ${s.id}</h2><label>Demo sale</label></div><p>${s.date}</p>
+<table><thead><tr><th>Drink</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead><tbody>${ids.map(k=>'<tr><td>'+drinks[k][0]+'</td><td>'+s.cart[k]+'</td><td>'+money(drinks[k][1])+'</td><td>'+money(drinks[k][1]*s.cart[k])+'</td></tr>').join('')}</tbody></table>
+${line('Subtotal',money(s.subtotal))}${s.off?line('Discount','−'+money(s.off)):''}
+<div class="paid line"><b>Total paid</b><strong>${money(s.total)}</strong></div>
+${line('Payment method',s.method)}${s.cash?line('Cash received',money(s.cash))+line('Change',money(s.cash-s.total)):''}
+<footer>Thank you for visiting Grove!<p>Sample receipt · No real payment was taken.</p></footer></div>`
+}
+function receipt(i,fresh=false){
+let s=sales[i];printLayout(s)
+show(fresh?'Sale complete':'Receipt',`<p>Grove Café · Demo ${s.id}<br>${s.date}</p>`+Object.keys(s.cart).map(k=>line(s.cart[k]+' × '+drinks[k][0],money(s.cart[k]*drinks[k][1]))).join('')+'<hr>'+(s.off?line('Discount','−'+money(s.off)):'')+line('Paid · '+s.method,money(s.total))+(s.cash?line('Cash received',money(s.cash))+line('Change',money(s.cash-s.total)):'')+(s.volatile?'<p>Saved for this session only.</p>':'')+`<div class="row"><button onclick="window.print()" style="white-space:nowrap">Print / PDF</button><button class="primary" onclick="${fresh?"$('modal').close();filter=0;$('search').value='';menu();location.hash='menu';scrollTo(0,0)":"historyView()"}">${fresh?'New order':'Sales history'}</button></div>`)}
+function historyView(){show('Sales history',line(sales.length+' sales',money(sales.reduce((a,b)=>a+b.total,0)))+'<div id="logs">'+(sales.map((s,i)=>`<button class="sale line" onclick="receipt(${i})"><span>${s.id} · ${s.method}<span class="muted">${s.date}</span></span>${money(s.total)} ›</button>`).reverse().join('')||'<p>No completed sales yet.</p>')+'</div>')}
+$('modal').onclose=()=>$('paper').replaceChildren();menu();render()
+</script></html>
+
+
