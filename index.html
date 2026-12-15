@@ -42,7 +42,21 @@ body,body *,#paper *,#paper:not(:empty){font-family:"Kantumruy Pro","Khmer UI",s
 @media screen{dialog{width:min(460px,96vw)}dialog nav button{padding:9px}#items .line{font-size:14px}.desc{font-size:15px}.qty .muted{font-size:12px}}
 @media(max-width:480px){header button{font-size:13px;padding:9px}header strong{font-size:19px}aside{padding:16px 14px 90px}dialog{padding:15px}.desc{font-size:14px}dialog button{padding:9px;font-size:14px}}
 </style>
-<header><div class="row"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="14" fill="#185640"/><path fill="#d5ee9c" d="M19 31Q3 26 8 12Q21 14 19 31M21 29Q17 9 33 7Q35 24 21 29"/></svg><strong>Grove</strong><small>សាកល្បង</small></div><button onclick="historyView()">↺ &nbsp; ប្រវត្តិការលក់</button></header>
+<style>
+@media screen{
+main,section,aside,#items,.item,.grow{min-width:0}
+#items{padding-right:5px;scrollbar-gutter:stable}
+.item .thumb{flex:0 0 59px;overflow:hidden;display:flex;align-items:center}
+.item .thumb svg{display:block;width:100%;height:100%}
+.item .line{align-items:baseline}
+.item .line b:first-child{overflow-wrap:anywhere}
+.item .line b:last-child{white-space:nowrap;flex:none}
+.item .qty{flex-wrap:wrap;gap:7px}
+.item .qty button{flex:none}
+.item .qty .muted{white-space:nowrap}
+@media(max-width:380px){.item .thumb{flex-basis:48px;height:58px}}
+}
+</style><header><div class="row"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="14" fill="#185640"/><path fill="#d5ee9c" d="M19 31Q3 26 8 12Q21 14 19 31M21 29Q17 9 33 7Q35 24 21 29"/></svg><strong>Grove</strong><small>សាកល្បង</small></div><button onclick="historyView()">↺ &nbsp; ប្រវត្តិការលក់</button></header>
 <main><section id="menu"><div class="line"><h1>ភេសជ្ជៈ</h1><input id="search" type="search" placeholder="ស្វែងរកភេសជ្ជៈ" aria-label="ស្វែងរកភេសជ្ជៈ" oninput="menu()"></div><nav id="cats"></nav><div id="grid"></div></section>
 <aside id="order"><div class="line"><h2>ការបញ្ជាទិញ</h2><small id="num"></small></div><div class="line" style="margin-top:14px"><span class="muted" id="count"></span><button class="plain" id="clear" onclick="cart={};render()">លុបទាំងអស់</button></div><div id="items"></div><div id="summary" class="summary"></div><button class="plain" onclick="scrollTo(0,0);location.hash='menu'" id="back">ត្រឡប់ទៅម៉ឺនុយ ↑</button></aside><button class="primary line" id="jump" style="display:none" onclick="location.hash='order';$('order').scrollIntoView()"></button></main>
 <article id="paper"></article><dialog id="modal"></dialog>
@@ -131,6 +145,7 @@ show(fresh?'ការលក់បានជោគជ័យ':'បង្កាន�
 function historyView(){show('ប្រវត្តិការលក់',line(sales.length+' ប្រតិបត្តិការ',money(sales.reduce((a,b)=>a+b.total,0)))+'<div id="logs">'+(sales.map((s,i)=>`<button class="sale line" onclick="receipt(${i})"><span>${s.id} · ${paymentName(s.method)}<span class="muted">${s.date}</span></span>${money(s.total)} ›</button>`).reverse().join('')||'<p>មិនទាន់មានការលក់ទេ។</p>')+'</div>')}
 $('modal').onclose=()=>$('paper').replaceChildren();menu();render()
 </script></html>
+
 
 
 
